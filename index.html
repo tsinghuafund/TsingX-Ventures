@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script>try{if(sessionStorage.getItem('swng_ok')!=='1'){location.replace('login.html');}}catch(e){location.replace('login.html');}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>水木南国</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  /* ============ 首页专属 ============ */
+  .hero{position:relative;height:84vh;min-height:620px;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:url("assets/hero.jpg") center/cover no-repeat;}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,1,14,.86) 0%,rgba(10,1,14,.6) 40%,rgba(10,1,14,.12) 72%,rgba(10,1,14,.28) 100%);}
+  #fiber{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;}
+  .hero-inner{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 48px;max-width:780px;}
+  .slogan{font-size:58px;font-weight:700;letter-spacing:14px;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.5);}
+  .hero-divider{width:72px;height:2px;background:var(--purple-glow);margin:24px 0 20px;box-shadow:0 0 14px var(--purple-glow);}
+  .hero-desc{font-size:14px;line-height:2;color:var(--text-dim);letter-spacing:2px;max-width:520px;}
+
+  /* 关注的赛道：滑动带，两端整条渐隐淡出（A3），图标+名字 */
+  .track-strip{position:relative;overflow:hidden;background:#1d0c2a;height:104px;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);
+    mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);}
+  .track-wrap{display:flex;align-items:center;height:100%;width:max-content;animation:trackSlide 34s linear infinite;}
+  .track-strip:hover .track-wrap{animation-play-state:paused;}
+  @keyframes trackSlide{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .track{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 52px;height:100%;flex-shrink:0;}
+  .track svg{width:34px;height:34px;stroke:var(--purple-glow);stroke-width:1.3;fill:none;filter:drop-shadow(0 0 5px rgba(166,61,196,.5));}
+  .track-name{font-size:15px;letter-spacing:4px;color:rgba(255,255,255,.88);}
+  @media(max-width:900px){
+    .hero{height:70vh;min-height:520px;}
+    .hero-inner{padding:0 20px;}
+    .slogan{font-size:34px;letter-spacing:6px;text-wrap:balance;}
+    .hero-divider{margin:18px 0 16px;}
+    .hero-desc{font-size:13px;letter-spacing:1px;line-height:2;max-width:100%;}
+    .track{padding:0 26px;}
+    .track svg{width:28px;height:28px;}
+    .track-name{font-size:12px;letter-spacing:2px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 顶部导航 ================= -->
+<header class="nav">
+  <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="水木南国"></a>
+  <ul class="menu">
+    <li><a href="index.html" class="active">首页</a></li>
+    <li><a href="about.html">水木南国 <span class="arrow">▼</span></a>
+      <div class="dropdown">
+        <a href="about.html#about">关于我们</a>
+        <a href="about.html#team">执行团队</a><a href="about.html#events">科创活动</a>
+      </div>
+    </li>
+    <li><a href="roadshow.html">南国清华 <span class="arrow">▼</span></a>
+      <div class="dropdown">
+        <a href="roadshow.html">公益路演</a><a href="course.html">创业学分课</a>
+        <a href="ecosystem.html">创新创业生态</a>
+        <a href="competition.html">科创杯创业大赛</a>
+      </div>
+    </li>
+    <li><a href="#bp">联系我们 <span class="arrow">▼</span></a>
+      <div class="dropdown">
+        <a href="#bp">BP投递</a>
+        <a href="cxo.html">CXO匹配计划</a>
+        <a href="join.html">加入我们</a>
+      </div>
+    </li>
+  </ul>
+</header>
+
+<!-- ================= 首屏背景图 ================= -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <canvas id="fiber"></canvas>
+  <div class="hero-inner">
+    <h1 class="slogan">水木向南，科创成林</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">由多家清华系VC机构联合发起、立足深圳的早期科创机构。<br>秉持“受助、助人、互助”理念，专注陪跑“早、小、硬”项目，<br>与优秀创业者共同成长。</p>
+  </div>
+</section>
+
+<!-- ================= 关注的赛道：滑动带 ================= -->
+<div class="track-strip">
+  <div class="track-wrap">
+    <div class="track"><svg viewBox="0 0 48 48"><path d="M18 8c-3 6-3 10 0 14s3 8 0 14 M30 8c3 6 3 10 0 14s-3 8 0 14 M15 14h18 M15 34h18 M20 24h8"/></svg><span class="track-name">具身智能与物理AI</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="5"/><ellipse cx="24" cy="24" rx="18" ry="8"/><ellipse cx="24" cy="24" rx="18" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="18" ry="8" transform="rotate(120 24 24)"/></svg><span class="track-name">AI应用与数据智能</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><path d="M24 10v6 M24 32v6 M10 24h6 M32 24h6 M16 16l4 4 M28 28l4 4 M32 16l-4 4 M16 32l4-4"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="1.6"/></svg><span class="track-name">算力与量子科技</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><rect x="14" y="14" width="20" height="20"/><rect x="20" y="20" width="8" height="8"/><path d="M24 14V6 M24 34v8 M14 24H6 M34 24h8 M17 14V7 M31 14V7 M17 34v7 M31 34v7 M14 17H7 M14 31H7 M34 17h7 M34 31h7"/></svg><span class="track-name">半导体与集成电路</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><path d="M10 38L38 10 M10 38c8 2 14-2 16-10 M38 10c-2 8-6 14-14 16 M22 26l-8 8"/></svg><span class="track-name">空天海洋高端装备</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="3.5"/><path d="M24 8v6 M24 34v6 M8 24h6 M34 24h6 M13 13l4.5 4.5 M30.5 30.5L35 35 M35 13l-4.5 4.5 M17.5 30.5L13 35"/></svg><span class="track-name">先进制造与新材料</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><rect x="10" y="18" width="24" height="12" rx="2"/><path d="M34 21h4v6h-4 M14 22v4 M19 22v4 M24 22v4"/><path d="M40 16l-3 4h4l-3 4"/></svg><span class="track-name">新能源与新型储能</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><path d="M18 8c-3 6-3 10 0 14s3 8 0 14 M30 8c3 6 3 10 0 14s-3 8 0 14 M15 14h18 M15 34h18 M20 24h8"/></svg><span class="track-name">具身智能与物理AI</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="5"/><ellipse cx="24" cy="24" rx="18" ry="8"/><ellipse cx="24" cy="24" rx="18" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="18" ry="8" transform="rotate(120 24 24)"/></svg><span class="track-name">AI应用与数据智能</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><path d="M24 10v6 M24 32v6 M10 24h6 M32 24h6 M16 16l4 4 M28 28l4 4 M32 16l-4 4 M16 32l4-4"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="1.6"/></svg><span class="track-name">算力与量子科技</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><rect x="14" y="14" width="20" height="20"/><rect x="20" y="20" width="8" height="8"/><path d="M24 14V6 M24 34v8 M14 24H6 M34 24h8 M17 14V7 M31 14V7 M17 34v7 M31 34v7 M14 17H7 M14 31H7 M34 17h7 M34 31h7"/></svg><span class="track-name">半导体与集成电路</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><path d="M10 38L38 10 M10 38c8 2 14-2 16-10 M38 10c-2 8-6 14-14 16 M22 26l-8 8"/></svg><span class="track-name">空天海洋高端装备</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="3.5"/><path d="M24 8v6 M24 34v6 M8 24h6 M34 24h6 M13 13l4.5 4.5 M30.5 30.5L35 35 M35 13l-4.5 4.5 M17.5 30.5L13 35"/></svg><span class="track-name">先进制造与新材料</span></div>
+    <div class="track"><svg viewBox="0 0 48 48"><rect x="10" y="18" width="24" height="12" rx="2"/><path d="M34 21h4v6h-4 M14 22v4 M19 22v4 M24 22v4"/><path d="M40 16l-3 4h4l-3 4"/></svg><span class="track-name">新能源与新型储能</span></div>
+  </div>
+</div>
+
+<!-- ================= 底部信息（高鹄式） ================= -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="blk fc-contact" id="bp">
+      <h5>联系我们</h5>
+      <p><span>商业计划书</span><a href="mailto:BP@tsinghuafund.com">BP@tsinghuafund.com</a></p>
+      <p><span>资本关系</span><a href="mailto:IR@tsinghuafund.com">IR@tsinghuafund.com</a></p>
+      <p><span>媒体合作</span><a href="mailto:PR@tsinghuafund.com">PR@tsinghuafund.com</a></p>
+      <p><span>应聘</span><a href="mailto:HR@tsinghuafund.com">HR@tsinghuafund.com</a></p>
+    </div>
+    <div class="blk fc-addr">
+      <h5>地址</h5>
+      <p>深圳 · 深圳清华大学研究院新大楼</p>
+      <p>上海 · 黄浦区无限极大厦</p>
+      <p>北京 · 朝阳区建外SOHO</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-links">
+      <div class="col"><h5>首页</h5><a href="index.html">首页</a></div>
+      <div class="col"><h5>水木南国</h5><a href="about.html#about">关于我们</a><a href="about.html#team">执行团队</a><a href="about.html#events">科创活动</a></div>
+      <div class="col"><h5>南国清华</h5><a href="roadshow.html">公益路演</a><a href="course.html">创业学分课</a><a href="ecosystem.html">创新创业生态</a></div>
+      <div class="col"><h5>联系我们</h5><a href="index.html#bp">BP投递</a><a href="cxo.html">CXO匹配计划</a><a href="join.html">加入我们</a></div>
+    </div>
+    <div class="footer-brand">
+      <img class="qr-small" src="assets/qrcode_follow.png" alt="公众号二维码">
+      <p class="slogan">水木向南，科创成林</p>
+      <p class="welcome">欢迎关注</p>
+    </div>
+  </div>
+  <div class="copyright"><span>© 2026 水木南国（深圳）有限公司 · 版权所有</span></div>
+</footer>
+
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* 光纤多面体：左中下角，缓慢旋转 + 流动光点 */
+(function(){
+  var canvas=document.getElementById('fiber'),ctx=canvas.getContext('2d');
+  var W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+  function resize(){W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  window.addEventListener('resize',resize);window.addEventListener('load',resize);setTimeout(resize,300);resize();
+  var phi=(1+Math.sqrt(5))/2;
+  var V=[[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]];
+  var E=[[0,1],[0,5],[0,7],[0,10],[1,5],[1,9],[1,7],[2,3],[2,4],[2,10],[2,6],[3,4],[3,9],[3,6],[4,5],[4,9],[5,9],[6,7],[6,10],[7,10],[8,9],[8,7],[8,3],[8,6],[11,10],[11,5],[11,4],[11,2],[11,0],[11,7]];
+  var t=0;
+  function rot(p,ax,ay,az){var x=p[0],y=p[1],z=p[2],c,s,tmp;c=Math.cos(ax);s=Math.sin(ax);tmp=y*c-z*s;z=y*s+z*c;y=tmp;c=Math.cos(ay);s=Math.sin(ay);tmp=x*c+z*s;z=-x*s+z*c;x=tmp;c=Math.cos(az);s=Math.sin(az);tmp=x*c-y*s;y=x*s+y*c;x=tmp;return [x,y,z];}
+  function draw(){
+    if(canvas.clientWidth!==W||canvas.clientHeight!==H)resize();
+    ctx.clearRect(0,0,W,H);
+    var cx=W*0.12,cy=H*0.80,R=Math.min(W,H)*0.15;
+    var ax=t*0.0016,ay=t*0.0021,az=Math.sin(t*0.0006)*0.25;
+    var pts=V.map(function(v){var p=rot(v,ax,ay,az),d=3.2/(3.2-p[2]*0.55);return [cx+p[0]*R*d,cy+p[1]*R*d,d];});
+    ctx.lineWidth=1;
+    for(var i=0;i<E.length;i++){
+      var a=pts[E[i][0]],b=pts[E[i][1]];
+      var g=ctx.createLinearGradient(a[0],a[1],b[0],b[1]);
+      g.addColorStop(0,'rgba(166,61,196,'+(0.55*a[2]/3.2)+')');
+      g.addColorStop(1,'rgba(210,150,240,'+(0.55*b[2]/3.2)+')');
+      ctx.strokeStyle=g;ctx.shadowColor='rgba(166,61,196,.8)';ctx.shadowBlur=7;
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    }
+    ctx.shadowBlur=12;ctx.shadowColor='rgba(255,255,255,.9)';
+    for(var k=0;k<4;k++){
+      var ph=((t*0.00022)+(k/4))%1,e=E[Math.floor((k*7.3)%E.length)],a=pts[e[0]],b=pts[e[1]];
+      ctx.fillStyle='rgba(255,240,255,.9)';ctx.beginPath();ctx.arc(a[0]+(b[0]-a[0])*ph,a[1]+(b[1]-a[1])*ph,1.8,0,6.283);ctx.fill();
+    }
+    ctx.shadowBlur=0;
+    for(var j=0;j<pts.length;j++){ctx.fillStyle='rgba(230,200,250,'+(0.5+0.3*Math.sin(t*0.003+j))+')';ctx.beginPath();ctx.arc(pts[j][0],pts[j][1],1.6,0,6.283);ctx.fill();}
+    t+=1;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>

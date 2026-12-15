@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script>try{if(sessionStorage.getItem('swng_ok')!=='1'){location.replace('login.html');}}catch(e){location.replace('login.html');}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于我们 · 水木南国</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  /* 关于我们：沉静的窄栏叙事 + 高鹄式团队 + 图片墙 */
+  /* 顶部换回主页同款背景图（hero.jpg）；底部一层极淡收口渐变，让顶部自然融入下方 */
+  .about-hero{position:relative;min-height:56vh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 64px 70px;overflow:hidden;
+    background:url('assets/hero.jpg') center/cover no-repeat;}
+  .about-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,1,14,.86) 0%,rgba(10,1,14,.6) 40%,rgba(10,1,14,.12) 72%,rgba(10,1,14,.28) 100%);}
+  .about-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,var(--bg-deep));pointer-events:none;}
+  .about-hero>*{position:relative;z-index:3;}
+  .about-hero h1{font-size:64px;letter-spacing:12px;color:#fff;font-weight:700;text-shadow:0 2px 30px rgba(0,0,0,.5);}
+  .about-hero .en{font-size:12px;letter-spacing:7px;color:var(--purple-glow);margin-top:16px;}
+
+  /* 锚点副导航 */
+  .subnav{position:sticky;top:0;z-index:50;display:flex;gap:0;background:rgba(14,2,18,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline-soft);padding:0 64px;}
+  .subnav a{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 8px;font-size:15px;letter-spacing:4px;color:var(--text-dim);border-bottom:2px solid transparent;transition:all .25s;}
+  .subnav a:hover,.subnav a.active{color:#fff;border-bottom-color:var(--purple);background:rgba(166,61,196,.06);}
+
+  /* 关于：宽幅左对齐叙事 + 股东LOGO */
+  .narrative{max-width:1180px;margin:0 auto;padding:110px 64px 90px;}
+  .narrative .lead{font-size:27px;line-height:2.15;color:#f0e6f4;letter-spacing:2px;font-weight:300;text-align:left;}
+  .narrative .vision{margin-top:48px;font-size:16px;letter-spacing:10px;color:var(--purple-glow);}
+  .lp-intro{margin-top:26px;text-align:center;font-size:15px;line-height:1.9;color:var(--text-dim);letter-spacing:1.5px;}
+  .lp-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:28px;}
+  .lp-item{background:#f5f0f8;border-radius:3px;height:64px;display:flex;align-items:center;justify-content:center;padding:10px 14px;transition:transform .25s,border-color .25s;border:1px solid transparent;}
+  .lp-item:hover{transform:translateY(-3px);border-color:rgba(166,61,196,.4);}
+  .lp-item img{max-height:42px;max-width:100%;object-fit:contain;}
+
+  /* 执行团队：文字与成员居中成组 + 成员小卡（悬停浮现详情） */
+  .team{padding:20px 64px 110px;max-width:1320px;margin:0 auto;}
+  .team-top{display:flex;flex-direction:column;gap:40px;align-items:center;}
+  .team-head{width:100%;max-width:760px;text-align:center;font-size:16px;line-height:2.1;color:#ddd0e2;letter-spacing:1px;}
+  .team-people{width:100%;max-width:900px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .member .photo{position:relative;width:100%;aspect-ratio:3/3.8;margin-bottom:16px;}
+  .member .photo .imgwrap{position:relative;width:100%;height:100%;overflow:hidden;background:#180722;cursor:pointer;}
+  .member .photo .imgwrap img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,.61,.36,1),filter .5s ease;}
+  .member .photo .imgwrap:hover img{transform:scale(1.04);}
+  /* 教育背景：直接排在职务下方（原来为悬停浮层，现只留教育背景一项，改为常显） */
+  .member .detail{margin-top:14px;display:flex;flex-direction:column;gap:8px;text-align:center;}
+  .member .detail .d-txt{font-size:12px;line-height:1.9;color:#cfc0d6;letter-spacing:.4px;}
+  .member h3{font-size:16px;letter-spacing:2px;color:#fff;font-weight:600;text-align:center;}
+  .member .role{font-size:10px;letter-spacing:2px;color:var(--purple-glow);margin-top:8px;text-align:center;}
+
+  /* 科创活动：现场图片墙（无链接） + 闭门活动 */
+  .events-imgs{padding:0 64px 20px;}
+  .img-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .wall-item{position:relative;overflow:hidden;border:1px solid var(--hairline-soft);transition:border-color .5s;}
+  .wall-item img{width:100%;height:200px;object-fit:cover;filter:brightness(.88) saturate(.96);transition:transform 1.1s cubic-bezier(.22,.61,.36,1),filter .6s;}
+  .wall-item:hover img{transform:scale(1.05);filter:brightness(1.02) saturate(1.02);}
+  .wall-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(102,8,116,0) 40%,rgba(102,8,116,.30));opacity:0;transition:opacity .55s ease;pointer-events:none;z-index:2;}
+  .wall-item:hover{border-color:rgba(166,61,196,.5);}
+  .wall-item:hover::after{opacity:1;}
+
+  /* 入场：轻微上浮淡入（尊重系统减弱动效设置） */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1);}
+  .rv.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+
+  @media(max-width:900px){
+  /* 科创活动窄屏 */
+  .cd-full{margin:0 20px 80px;padding:44px 26px;min-height:360px;}
+  .cd-full .txt{padding-left:24px;}
+
+    .lp-row{grid-template-columns:repeat(3,1fr);}
+    .member{display:flex;flex-direction:column;align-items:center;}
+    .member .photo{display:contents;}
+    .member .photo .imgwrap{order:1;width:100%;aspect-ratio:3/3.8;height:auto;margin-bottom:16px;}
+    .member .photo .imgwrap:hover img{transform:none;filter:none;}
+    .member h3{order:2;}
+    .member .role{order:3;margin-top:8px;margin-bottom:16px;}
+    .member .detail{order:4;margin-top:0;gap:10px;}
+    .member .detail .d-txt{font-size:11.5px;color:#cfc0d6;}
+    .team-top{flex-direction:column;align-items:center;gap:26px;}
+    .team-head{flex:none;max-width:100%;}
+    .team-people{flex:none;width:100%;gap:26px;}
+    .subnav{padding:0 20px;}
+    .subnav a{font-size:13px;letter-spacing:2px;padding:18px 4px;}
+    .about-hero{background-position:center 42%;min-height:48vh;padding:120px 20px 54px;}
+    .about-hero h1{font-size:44px;letter-spacing:8px;}
+    .narrative{padding:70px 20px 60px;}
+    .team{padding:10px 20px 80px;}
+    .events-imgs{padding:0 20px;}
+  }
+  @media(max-width:640px){
+    /* 执行团队：三人保持并排，整组等比缩小 */
+    .team-people{grid-template-columns:repeat(3,1fr);gap:10px;}
+    .member .photo .imgwrap{margin-bottom:10px;}
+    .member h3{font-size:13px;letter-spacing:1px;}
+    .member .role{font-size:9px;letter-spacing:1px;margin-top:5px;margin-bottom:10px;}
+    .member .detail{margin-top:0;gap:6px;}
+    .member .detail .d-txt{font-size:10px;line-height:1.7;letter-spacing:0;}
+    .img-wall{grid-template-columns:repeat(2,1fr);}
+    .img-wall .wall-item img{height:150px;}
+  }
+  /* 科创活动：方案二 · 通栏图片铺满整幅 + 深色渐变罩 + 文字浮于其上 */
+  .cd-full{position:relative;overflow:hidden;min-height:440px;display:flex;align-items:center;padding:70px 80px;margin:0 64px 110px;}
+  .cd-full .bg{position:absolute;inset:0;background:url('assets/event_closed.jpg') center/cover no-repeat;filter:brightness(.66) saturate(.9);transform:scale(1.02);z-index:0;}
+  .cd-full .mask{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,2,14,.94) 0%,rgba(10,2,14,.80) 34%,rgba(102,8,116,.30) 68%,rgba(10,2,14,.38) 100%);}
+  .cd-full .mask::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(102,8,116,.10),transparent 42%,rgba(10,2,14,.34));}
+  .cd-full .txt{position:relative;z-index:2;max-width:560px;border-left:2px solid var(--purple);padding-left:32px;}
+  .cd-full .txt .k{font-size:12px;letter-spacing:5px;color:#c98ce0;margin-bottom:24px;}
+  .cd-full .txt p{font-size:15px;line-height:2.3;letter-spacing:1px;color:#f0e6f4;margin:0 0 18px;text-shadow:0 2px 14px rgba(0,0,0,.85);}
+  .cd-full .txt p:last-child{margin-bottom:0;color:#ddd0e2;}
+
+  /* 窄屏覆盖必须写在基础定义之后，否则 .cd-full 的桌面内边距会把文字挤成单字竖排 */
+  @media(max-width:900px){
+    .narrative .lead{font-size:17px;line-height:1.95;letter-spacing:1px;}
+    .narrative .vision{font-size:13px;letter-spacing:6px;margin-top:32px;}
+    .lp-intro{font-size:13px;}
+    .cd-full{min-height:auto;margin:0 20px 70px;padding:44px 26px;}
+    .cd-full .mask{background:linear-gradient(180deg,rgba(10,2,14,.70) 0%,rgba(10,2,14,.60) 55%,rgba(10,2,14,.86) 100%);}
+    .cd-full .txt{max-width:100%;padding-left:20px;}
+    .cd-full .txt .k{font-size:11px;letter-spacing:4px;margin-bottom:16px;}
+    .cd-full .txt p{font-size:13px;line-height:2;letter-spacing:.5px;margin-bottom:14px;text-shadow:0 2px 10px rgba(0,0,0,.9);}
+  }
+</style>
+<noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+
+<header class="nav solid">
+  <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="水木南国"></a>
+  <ul class="menu">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="about.html" class="active">水木南国 <span class="arrow">▼</span></a>
+      <div class="dropdown">
+        <a href="about.html#about">关于我们</a>
+        <a href="about.html#team">执行团队</a><a href="about.html#events">科创活动</a>
+      </div>
+    </li>
+    <li><a href="roadshow.html">南国清华 <span class="arrow">▼</span></a>
+      <div class="dropdown"><a href="roadshow.html">公益路演</a><a href="course.html">创业学分课</a><a href="ecosystem.html">创新创业生态</a><a href="competition.html">科创杯创业大赛</a></div>
+    </li>
+    <li><a href="#bp">联系我们 <span class="arrow">→</span></a>
+      <div class="dropdown"><a href="index.html#bp">BP投递</a><a href="cxo.html">CXO匹配计划</a><a href="join.html">加入我们</a></div>
+    </li>
+  </ul>
+</header>
+
+<section class="about-hero">
+  <h1>水木南国</h1>
+  <div class="en">TSINGX VENTURES</div>
+</section>
+
+<nav class="subnav">
+  <a href="#about">关于我们</a>
+  <a href="#team">执行团队</a>
+  <a href="#events">科创活动</a>
+</nav>
+
+<!-- 关于我们 + 股东 -->
+<section class="narrative" id="about">
+  <p class="lead rv">由多家清华系VC机构联合发起、立足深圳的早期科创孵化与赋能机构。秉持“受助、助人、互助”理念，“水木向南、科创成林”为愿景，依托清华科研势能、湾区产业动能与校友网络效能，专注陪跑“早、小、硬”项目，持续深耕包含清华在内顶尖高校科创生态，与优秀创业者共同成长。</p>
+    <div class="vision rv">水木向南　科创成林</div>
+    <div class="lp-row rv">
+      <a class="lp-item" href="http://www.qingsongfund.com/" target="_blank" rel="noopener noreferrer" title="青松基金"><img src="assets/lp_qingsong.png" alt="青松基金"></a>
+      <a class="lp-item" href="http://www.delta-capital.cn/" target="_blank" rel="noopener noreferrer" title="达泰资本"><img src="assets/lp_datai.png" alt="达泰资本"></a>
+      <a class="lp-item" href="https://www.leaguer.com.cn/" target="_blank" rel="noopener noreferrer" title="力合资本"><img src="assets/lp_lihe_capital.png" alt="力合资本"></a>
+      <a class="lp-item" href="http://www.leaguerfund.cn/" target="_blank" rel="noopener noreferrer" title="力合基金"><img src="assets/lp_lihe_fund.png" alt="力合基金"></a>
+      <a class="lp-item" href="https://www.zycapitalvc.com/" target="_blank" rel="noopener noreferrer" title="卓源亚洲"><img src="assets/lp_zhuoyuan.png" alt="卓源亚洲"></a>
+      <a class="lp-item" href="http://www.cygnusequity.com/" target="_blank" rel="noopener noreferrer" title="高鹄资本"><img src="assets/lp_gaogu.png" alt="高鹄资本"></a>
+    </div>
+    <p class="lp-intro rv">六大清华系股东机构联合发起，陪伴科创企业长期成长</p>
+</section>
+
+<!-- 执行团队 -->
+<section id="team">
+  <div class="section-title" style="padding:0 64px;">执行团队</div>
+  <div class="team">
+    <div class="team-top">
+      <p class="team-head">执行团队核心成员活跃于金融、科技产业、创业一线等领域，平均从业超过10年，多元互补，皆毕业于清华及海外知名高校。</p>
+      <div class="team-people">
+        <div class="member rv">
+          <div class="photo">
+            <div class="imgwrap"><img src="assets/team_1.png" alt="张宇轩"></div>
+          </div>
+          <h3>张宇轩</h3>
+          <div class="role">合伙人</div>
+          <div class="detail">
+            <p class="d-txt">清华大学会计学系硕士<br>加拿大阿尔伯塔大学财务管理硕士</p>
+          </div>
+        </div>
+        <div class="member rv">
+          <div class="photo">
+            <div class="imgwrap"><img src="assets/team_2.png" alt="周泽宇"></div>
+          </div>
+          <h3>周泽宇</h3>
+          <div class="role">合伙人</div>
+          <div class="detail">
+            <p class="d-txt">清华大学经管本科</p>
+          </div>
+        </div>
+        <div class="member rv">
+          <div class="photo">
+            <div class="imgwrap"><img src="assets/team_3.png" alt="徐奡"></div>
+          </div>
+          <h3>徐奡</h3>
+          <div class="role">首席运营官&amp;生态建设负责人</div>
+          <div class="detail">
+            <p class="d-txt">清华大学电气工程及其自动化本科<br>德国慕尼黑工业大学<br>可持续资源管理&amp;电气工程硕士</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 科创活动 -->
+<section id="events">
+  <div class="section-title" style="padding:0 64px;">科创活动</div>
+  <div class="events-imgs">
+    <div class="img-wall">
+      <div class="wall-item rv"><img src="assets/event_roundtable.jpg" alt="圆桌交流现场"></div>
+      <div class="wall-item rv"><img src="assets/event_group.jpg" alt="活动合影"></div>
+      <div class="wall-item rv"><img src="assets/event_speaker.jpg" alt="嘉宾分享现场"></div>
+      <div class="wall-item rv"><img src="assets/event_audience.jpg" alt="现场听众"></div>
+    </div>
+  </div>
+  <div class="cd-full rv">
+    <div class="bg"></div>
+    <div class="mask"></div>
+    <div class="txt">
+      <div class="k">科创闭门活动</div>
+      <p>水木南国不定期举办科创闭门活动，也支持合作伙伴发起的同类交流——包括但不限于沙龙、咖啡、下午茶。不设讲台，只围坐一桌，让创业者在轻松而真实的交流中彼此遇见、自然连接。</p>
+      <p>在这里，聊技术、聊方向、聊踩过的坑，也聊还没想清楚的问题。来坐坐，也许就有答案。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="blk fc-contact" id="bp">
+      <h5>联系我们</h5>
+      <p><span>商业计划书</span><a href="mailto:BP@tsinghuafund.com">BP@tsinghuafund.com</a></p>
+      <p><span>资本关系</span><a href="mailto:IR@tsinghuafund.com">IR@tsinghuafund.com</a></p>
+      <p><span>媒体合作</span><a href="mailto:PR@tsinghuafund.com">PR@tsinghuafund.com</a></p>
+      <p><span>应聘</span><a href="mailto:HR@tsinghuafund.com">HR@tsinghuafund.com</a></p>
+    </div>
+    <div class="blk fc-addr">
+      <h5>地址</h5>
+      <p>深圳 · 深圳清华大学研究院新大楼</p>
+      <p>上海 · 黄浦区无限极大厦</p>
+      <p>北京 · 朝阳区建外SOHO</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-links">
+      <div class="col"><h5>首页</h5><a href="index.html">首页</a></div>
+      <div class="col"><h5>水木南国</h5><a href="about.html#about">关于我们</a><a href="about.html#team">执行团队</a><a href="about.html#events">科创活动</a></div>
+      <div class="col"><h5>南国清华</h5><a href="roadshow.html">公益路演</a><a href="course.html">创业学分课</a><a href="ecosystem.html">创新创业生态</a></div>
+      <div class="col"><h5>联系我们</h5><a href="index.html#bp">BP投递</a><a href="cxo.html">CXO匹配计划</a><a href="join.html">加入我们</a></div>
+    </div>
+    <div class="footer-brand">
+      <img class="qr-small" src="assets/qrcode_follow.png" alt="公众号二维码">
+      <p class="slogan">水木向南，科创成林</p>
+      <p class="welcome">欢迎关注</p>
+    </div>
+  </div>
+  <div class="copyright"><span>© 2026 水木南国（深圳）有限公司 · 版权所有</span></div>
+</footer>
+
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+var links=document.querySelectorAll('.subnav a');
+window.addEventListener('scroll',function(){
+  var cur='';
+  ['about','team','events'].forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<180)cur=id;});
+  links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+});
+
+// 入场淡入：同组元素依次浮起，避免整块同时出现
+(function(){
+  ['.narrative .rv','.team-people .rv','.img-wall .rv','.cd-full'].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el,i){ el.style.transitionDelay=(Math.min(i,5)*90)+'ms'; });
+  });
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script>try{if(sessionStorage.getItem('swng_ok')!=='1'){location.replace('login.html');}}catch(e){location.replace('login.html');}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科创杯创业大赛 · 南国清华</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  /* 科创杯：顶部大图 + 数字 + 介绍 + 赛事回顾图文（与社区/课程版式区分） */
+  .cup-head{position:relative;height:70vh;min-height:540px;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 64px 64px;overflow:hidden;}
+  .cup-head::before{content:"";position:absolute;inset:0;background:url('assets/cup_main.jpg') center/cover no-repeat;}
+  .cup-head::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,2,16,.42) 0%,rgba(10,2,16,.58) 34%,rgba(10,2,16,.9) 66%,var(--bg-deep) 100%);}
+  .cup-head>*{position:relative;z-index:3;}
+
+  .cup-info{display:flex;border-top:1px solid var(--hairline-soft);border-bottom:1px solid var(--hairline-soft);background:var(--bg-deep2);}
+  .cup-info div{flex:1;padding:28px 16px;text-align:center;border-right:1px solid var(--hairline-soft);}
+  .cup-info div:last-child{border-right:none;}
+  .cup-info b{font-size:17px;color:#fff;font-weight:500;letter-spacing:2px;}
+  .cup-info span{display:block;margin-top:10px;font-size:12px;letter-spacing:2px;color:var(--text-dim);}
+
+  /* 公众号原文：窄栏长文，章节用「数字＋中文」一行式 */
+  /* 顶部编者按（替代原标题位置）：压在顶部大图下端 */
+  .cup-head .cup-lead{width:100%;max-width:1000px;margin:0 auto;}
+  .cup-head .cup-lead .k{font-size:12px;letter-spacing:5px;color:var(--purple-glow);margin-bottom:18px;}
+  .cup-head .cup-lead p{font-size:19px;line-height:2.05;color:#f7effa;letter-spacing:1px;font-weight:300;
+    border-left:2px solid var(--purple);padding-left:26px;text-shadow:0 2px 16px rgba(0,0,0,.75);}
+
+  /* 原标题块：居中压在数据条上方 */
+  .cup-title{text-align:center;padding:76px 24px 44px;}
+  .cup-title .eyebrow{font-size:12px;letter-spacing:8px;color:var(--purple-glow);margin-bottom:20px;}
+  .cup-title h1{font-size:46px;letter-spacing:10px;color:#fff;line-height:1.3;font-weight:700;}
+  .cup-title .sub{margin-top:18px;font-size:14px;letter-spacing:3px;color:#e5d8ea;}
+  .cup-article{max-width:820px;margin:0 auto;padding:72px 24px 20px;}
+  .art-lead{border-left:2px solid var(--purple);padding-left:26px;margin-bottom:64px;}
+  .art-lead .k{font-size:12px;letter-spacing:5px;color:var(--purple-glow);margin-bottom:18px;}
+  .art-lead p{font-size:16px;line-height:2.15;color:#f0e6f4;letter-spacing:1px;font-weight:300;}
+  .art-sec{margin-bottom:72px;}
+  .art-sec h2{display:flex;align-items:baseline;gap:16px;font-size:22px;letter-spacing:4px;color:#fff;font-weight:500;margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--hairline);}
+  .art-sec h2 i{font-style:normal;font-size:13px;letter-spacing:2px;color:var(--purple-glow);}
+  .art-sec p{font-size:15px;line-height:2.25;color:#ddd0e2;letter-spacing:.8px;font-weight:300;margin:0 0 22px;}
+  .art-sec p:last-child{margin-bottom:0;}
+  .art-sec p.look b{color:#fff;font-weight:500;}
+  .art-slot{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:13px 0;border-bottom:1px solid var(--hairline-soft);font-size:15px;color:#ddd0e2;letter-spacing:1px;}
+  .art-slot b{color:var(--purple-glow);font-weight:500;letter-spacing:1px;}
+  .art-fig{margin:0 0 64px;}
+  .art-fig img{width:100%;height:auto;display:block;border:1px solid var(--hairline-soft);}
+  .art-fig figcaption{font-size:12px;letter-spacing:2px;color:var(--text-dim);text-align:center;margin-top:14px;}
+  .art-duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 64px;}
+  .art-duo figure{margin:0;}
+  .art-duo img{width:100%;height:auto;display:block;border:1px solid var(--hairline-soft);}
+  .art-duo figcaption{font-size:12px;letter-spacing:2px;color:var(--text-dim);text-align:center;margin-top:12px;}
+
+  /* 末尾：回到公众号 */
+  .cup-out{border-top:1px solid var(--hairline);background:var(--bg-deep2);}
+  .out-in{max-width:1080px;margin:0 auto;padding:64px 24px;display:flex;align-items:center;justify-content:space-between;gap:56px;}
+  .out-txt .k{font-size:11px;letter-spacing:5px;color:var(--purple-glow);margin-bottom:16px;}
+  .out-txt h3{font-size:19px;letter-spacing:1px;color:#fff;font-weight:500;line-height:1.6;margin:0 0 22px;}
+  .out-txt a{display:inline-block;font-size:14px;letter-spacing:2px;color:#e6c8f2;border-bottom:1px solid rgba(197,138,216,.45);padding-bottom:5px;transition:color .25s,border-color .25s;}
+  .out-txt a:hover{color:#fff;border-color:#fff;}
+  .out-qr{flex-shrink:0;}
+  .out-qr img{width:132px;height:132px;object-fit:contain;background:#fff;padding:8px;display:block;}
+  .out-qr .qr-note{font-size:11px;letter-spacing:2px;color:var(--text-dim);text-align:center;margin-top:10px;}
+  @media(max-width:900px){
+    .out-in{flex-direction:column;text-align:center;gap:30px;padding:48px 20px;}
+    .art-sec h2{font-size:19px;letter-spacing:2px;}
+    .cup-article{padding:52px 20px 10px;}
+    .cup-head{height:auto;min-height:0;padding:120px 20px 56px;}
+    .cup-head .cup-lead .k{font-size:11px;letter-spacing:4px;margin-bottom:12px;}
+    .cup-head .cup-lead p{font-size:14.5px;line-height:2;letter-spacing:.5px;padding-left:16px;}
+    .cup-title{padding:48px 20px 34px;}
+    .cup-title .eyebrow{font-size:11px;letter-spacing:5px;margin-bottom:14px;}
+    .cup-title h1{font-size:32px;letter-spacing:6px;}
+    .cup-title .sub{font-size:11.5px;letter-spacing:1px;line-height:1.9;margin-top:12px;}
+    .art-slot{grid-template-columns:110px 1fr;gap:12px;font-size:13px;}
+    .cup-info{flex-direction:column;}
+    .cup-info div{border-right:none;border-bottom:1px solid var(--hairline-soft);}
+    .art-duo{grid-template-columns:1fr;gap:0;}
+    .art-duo figure{margin-bottom:28px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="水木南国"></a>
+  <ul class="menu">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="about.html">水木南国 <span class="arrow">▼</span></a>
+      <div class="dropdown"><a href="about.html#about">关于我们</a><a href="about.html#team">执行团队</a><a href="about.html#events">科创活动</a></div>
+    </li>
+    <li><a href="roadshow.html" class="active">南国清华 <span class="arrow">▼</span></a>
+      <div class="dropdown"><a href="roadshow.html">公益路演</a><a href="course.html">创业学分课</a><a href="ecosystem.html">创新创业生态</a><a href="competition.html">科创杯创业大赛</a></div>
+    </li>
+    <li><a href="#bp">联系我们 <span class="arrow">→</span></a>
+      <div class="dropdown"><a href="index.html#bp">BP投递</a><a href="cxo.html">CXO匹配计划</a><a href="join.html">加入我们</a></div>
+    </li>
+  </ul>
+</header>
+
+<section class="cup-head">
+  <div class="cup-lead">
+    <div class="k">编者按</div>
+    <p>9月19日，2026年清华“科创杯”创业大赛总决赛在深圳大学城国际会议中心落幕：40支科创团队巅峰对决，12个优秀项目脱颖而出，获奖项目现场与力合科创、天使母基金等资本机构签约；水木南国科创作为本届大赛的友情支持单位，与现场数百名观众共同见证总决赛圆满落幕。</p>
+  </div>
+</section>
+
+<section class="cup-title">
+  <div class="eyebrow">清华科创杯 · 2026</div>
+  <h1>总决赛圆满落幕</h1>
+  <div class="sub">9月19日 · 深圳大学城国际会议中心 · 12个优秀项目获奖</div>
+</section>
+
+<div class="cup-info">
+  <div><b>268支团队报名</b><span>自4月启动</span></div>
+  <div><b>101所高校</b><span>项目负责人来源</span></div>
+  <div><b>40支晋级总决赛</b><span>经科创训练营选拔</span></div>
+  <div><b>12个优秀项目获奖</b><span>初创组与成长组</span></div>
+</div>
+
+<!-- 正文搬运公众号推文《活动 | 2026清华“科创杯”创业大赛总决赛圆满落幕》 -->
+<section class="cup-article">
+  <div class="art-sec">
+    <h2><i>01</i>赛事概况</h2>
+    <p>9月19日，2026第二届清华“科创杯”创业大赛总决赛在深圳大学城国际会议中心举行。大赛由清华大学深圳国际研究生院（简称“清华SIGS”）与清华大学经济管理学院联合主办。清华大学校务委员会副主任杨斌，深圳国际研究生院党委书记刘惠琴，经济管理学院副院长李东红，深圳清华大学研究院常务副院长、力合科创董事长刘仁辰，深圳市科技创新战略研究中心主任蒋斌等出席活动。</p>
+    <figure class="art-fig" style="margin:32px 0;">
+      <img src="assets/cup_final_1.jpg" alt="大赛现场">
+      <figcaption>大赛现场</figcaption>
+    </figure>
+    <p>杨斌在致辞中表示，科技创新与产业创新深度融合是培育新质生产力的重要路径。他围绕赛道布局、国际合作、开放生态提出三点期望，并寄语参赛团队，越是在技术狂飙的时刻，越要守住“人”这个底数——保持好奇心与探索欲，坚守价值判断与科技伦理的底线。</p>
+    <p>刘惠琴表示，人工智能正全方位重构产业格局与人才结构，创新创业正迎来黄金时代。“科创杯”精准聚焦深圳“20+8”产业集群，是大学科研实力与深圳产业创新生态深度融合的生动写照，希望参赛团队以创新为舟、以实干为桨，在未来的创业征程中乘风破浪、鹏程万里。</p>
+    <p>李东红表示，本次大赛以“管理赋能技术、资本助力创新”，他期待以“科创杯”为纽带深化协同，推动科研成果从实验室走向市场，展现“技术+管理+资本”的多维成长。</p>
+    <p>本届大赛以“科创为擎·智驱未来”为主题，自4月启动以来共吸引268支团队报名，项目负责人来自101所高校。经选拔，86个项目进入科创训练营，40支团队晋级总决赛。参赛项目涵盖人工智能、具身智能、智能制造、新能源、新材料和生物医药等方向。</p>
+  </div>
+
+  <div class="art-sec">
+    <h2><i>02</i>路演与评审</h2>
+    <p>总决赛设置初创组、成长组两个路演分会场，由资深资本方与专家学者共同担任评委，围绕技术壁垒、市场规模、盈利模式和应用前景展开评审。参赛团队覆盖清华大学、北京大学、哈尔滨工业大学、南方科技大学、香港大学、香港中文大学等高校，75%的项目由硕博背景人员领衔。成长组汇聚端到端空间计算生成系统、半导体缺陷检测设备等项目，初创组则涵盖弹性织物集成电路、MRAM存算一体磁芯片及光触觉技术等前沿探索。</p>
+    <div class="art-duo">
+      <figure><img src="assets/cup_final_2.jpg" alt="成长组路演现场"><figcaption>成长组路演现场</figcaption></figure>
+      <figure><img src="assets/cup_final_3.jpg" alt="初创组路演现场"><figcaption>初创组路演现场</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="art-sec">
+    <h2><i>03</i>获奖揭晓与现场签约</h2>
+    <p>本届大赛初创组与成长组分别决出一、二、三等奖，12个面向产业真实需求、技术路径和应用前景清晰的优秀项目脱颖而出。初创组一等奖“全球领先的弹性织物PCB”项目将液态金属导体与纺织材料结合，致力于让电子产品真正突破刚性形态限制；成长组一等奖“手亿科技：具身智能数据采集基础设施”项目将真实人类操作转化为可训练的具身智能数据资产，为机器人模型训练提供低成本、高质量、可规模化的数据采集基础设施。</p>
+    <figure class="art-fig" style="margin:32px 0;">
+      <img src="assets/cup_final_4.jpg" alt="获奖名单">
+      <figcaption>获奖名单</figcaption>
+    </figure>
+    <div class="art-duo">
+      <figure><img src="assets/cup_final_5.jpg" alt="颁奖现场一等奖"><figcaption>颁奖现场</figcaption></figure>
+      <figure><img src="assets/cup_final_6.jpg" alt="颁奖现场一等奖"><figcaption>颁奖现场</figcaption></figure>
+    </div>
+    <figure class="art-fig" style="margin:0 0 32px;">
+      <img src="assets/cup_final_7.jpg" alt="签约现场">
+      <figcaption>签约现场</figcaption>
+    </figure>
+    <p>总决赛现场设获奖项目与资本机构签约仪式。来自力合科创、天使母基金、前海方舟、深圳英诺天使基金、同创伟业、松禾资本等机构的代表上台签约，杨斌为其颁发“卓越合作伙伴”奖杯。</p>
+  </div>
+
+  <div class="art-sec">
+    <h2><i>04</i>专题授课与全周期支持</h2>
+    <figure class="art-fig" style="margin:0 0 32px;">
+      <img src="assets/cup_final_8.jpg" alt="专题授课现场">
+      <figcaption>专题授课现场</figcaption>
+    </figure>
+    <p>总决赛现场，清华大学经济管理学院鸿海讲席教授、清华SIGS创新管理研究院教授冯娟以“人工智能运用的陷阱”为主题进行专题授课。</p>
+    <p>本届大赛将创业训练嵌入赛程全程，清华专家学者、企业实践导师与资深资本方协同打磨项目，助力参赛团队把技术优势转化为产品与商业能力。今年，大赛成为深圳鲲鹏青年创新创业项目合作赛事，近三年获奖项目可直接获得“入库”资格。由此，清华“科创杯”创业大赛构建起贯通赛前训练、赛中打磨与赛后对接的全周期支持体系，成为科研成果走向产业市场的长周期支撑平台。</p>
+  </div>
+</section>
+
+<section class="cup-out">
+  <div class="out-in">
+    <div class="out-txt">
+      <div class="k">本文来自公众号</div>
+      <h3>活动 | 2026清华“科创杯”创业大赛总决赛圆满落幕</h3>
+      <a href="https://mp.weixin.qq.com/s/gztoDr7-4ieCrFPhMtxEJA" target="_blank" rel="noopener noreferrer">点击跳转公众号原文 →</a>
+    </div>
+    <div class="out-qr">
+      <img src="assets/qrcode_follow.png" alt="水木南国科创公众号二维码">
+      <div class="qr-note">扫码关注公众号</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="blk fc-contact" id="bp">
+      <h5>联系我们</h5>
+      <p><span>商业计划书</span><a href="mailto:BP@tsinghuafund.com">BP@tsinghuafund.com</a></p>
+      <p><span>资本关系</span><a href="mailto:IR@tsinghuafund.com">IR@tsinghuafund.com</a></p>
+      <p><span>媒体合作</span><a href="mailto:PR@tsinghuafund.com">PR@tsinghuafund.com</a></p>
+      <p><span>应聘</span><a href="mailto:HR@tsinghuafund.com">HR@tsinghuafund.com</a></p>
+    </div>
+    <div class="blk fc-addr">
+      <h5>地址</h5>
+      <p>深圳 · 深圳清华大学研究院新大楼</p>
+      <p>上海 · 黄浦区无限极大厦</p>
+      <p>北京 · 朝阳区建外SOHO</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-links">
+      <div class="col"><h5>首页</h5><a href="index.html">首页</a></div>
+      <div class="col"><h5>水木南国</h5><a href="about.html#about">关于我们</a><a href="about.html#team">执行团队</a><a href="about.html#events">科创活动</a></div>
+      <div class="col"><h5>南国清华</h5><a href="roadshow.html">公益路演</a><a href="course.html">创业学分课</a><a href="ecosystem.html">创新创业生态</a></div>
+      <div class="col"><h5>联系我们</h5><a href="index.html#bp">BP投递</a><a href="cxo.html">CXO匹配计划</a><a href="join.html">加入我们</a></div>
+    </div>
+    <div class="footer-brand">
+      <img class="qr-small" src="assets/qrcode_follow.png" alt="公众号二维码">
+      <p class="slogan">水木向南，科创成林</p>
+      <p class="welcome">欢迎关注</p>
+    </div>
+  </div>
+  <div class="copyright"><span>© 2026 水木南国（深圳）有限公司 · 版权所有</span></div>
+</footer>
+
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="site.js"></script>
+</body>
+</html>

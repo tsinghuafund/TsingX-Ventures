@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script>try{if(sessionStorage.getItem('swng_ok')!=='1'){location.replace('login.html');}}catch(e){location.replace('login.html');}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>创业学分课 · 南国清华</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+  .crs{max-width:1120px;margin:0 auto;padding:0 48px;}
+
+  /* 一、封面：完整展示，硬边收束，不加任何渐变 */
+  .crs-cover{position:relative;background:#080a24;border-bottom:2px solid var(--purple);}
+  .crs-cover img{display:block;width:100%;height:auto;}
+
+  /* 二、课程导语：只用课程原文，舒展留白 */
+  .crs-intro{padding:86px 0 78px;border-bottom:1px solid var(--hairline);}
+  .intro-q{font-size:21px;line-height:2.05;letter-spacing:1.6px;color:#fff;font-weight:300;margin:0 0 8px;}
+  .intro-q:last-of-type{margin-bottom:30px;}
+  .intro-p{font-size:14.5px;line-height:2.35;letter-spacing:.8px;color:#c9b8d2;font-weight:300;margin:0;max-width:920px;}
+
+  /* 三、事实带：一条细线，四格数字 */
+  .crs-facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hairline);}
+  .crs-facts .f{padding:34px 0 36px 30px;border-left:1px solid var(--hairline-soft);}
+  .crs-facts .f:first-child{border-left:none;padding-left:0;}
+  .crs-facts .n{font-size:32px;font-weight:300;color:#fff;line-height:1.1;}
+  .crs-facts .n em{font-style:normal;font-size:13px;color:var(--purple-glow);margin-left:7px;letter-spacing:2px;}
+  .crs-facts .l{margin-top:12px;font-size:11px;letter-spacing:3px;color:var(--text-dim);}
+
+  /* 四、课程回顾：棋盘格 · 四列二行（纯文字格、不放海报，深浅极淡交替） */
+  .crs-rev{padding:88px 0 10px;}
+  .rev-head{border-bottom:1px solid var(--hairline);padding-bottom:22px;}
+  .rev-head h2{font-size:28px;letter-spacing:6px;color:#fff;font-weight:500;margin:0;}
+  .board{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;
+    border-top:1px solid var(--hairline-soft);border-left:1px solid var(--hairline-soft);}
+  .cell{display:flex;flex-direction:column;padding:34px 26px;min-height:206px;
+    border-right:1px solid var(--hairline-soft);border-bottom:1px solid var(--hairline-soft);
+    transition:background .28s;color:inherit;text-decoration:none;}
+  a.cell{cursor:pointer;}
+  .cell.deep{background:rgba(166,61,196,.055);}
+  .cell.lite{background:rgba(255,255,255,.012);}
+  a.cell:hover{background:rgba(166,61,196,.13);}
+  .c-no{font-size:11px;letter-spacing:4px;color:var(--purple-glow);margin-bottom:15px;}
+  .c-ttl{font-size:16px;letter-spacing:1px;color:#fff;font-weight:500;line-height:1.5;}
+  .c-foot{display:block;margin-top:auto;padding-top:26px;}
+  .c-date{display:block;margin-bottom:10px;font-size:11px;letter-spacing:.5px;color:rgba(185,168,196,.65);}
+  a.cell:hover .c-date{color:#e6c8f2;}
+  .c-note{font-size:11px;letter-spacing:.5px;color:rgba(185,168,196,.6);}
+
+  @media(max-width:900px){
+    .crs{padding:0 20px;}
+    .crs-intro{padding:58px 0 54px;}
+    .intro-q{font-size:17px;letter-spacing:1px;}
+    .intro-p{font-size:14px;}
+    .crs-facts{grid-template-columns:1fr 1fr;}
+    .crs-facts .f{padding:24px 0 24px 20px;border-bottom:1px solid var(--hairline-soft);}
+    .crs-facts .f:nth-child(2n+1){border-left:none;padding-left:0;}
+    .crs-facts .f:nth-last-child(-n+2){border-bottom:none;}
+    .crs-rev{padding:60px 0 10px;}
+    .rev-head h2{font-size:24px;letter-spacing:4px;}
+    .board{grid-template-columns:1fr 1fr;margin-top:24px;}
+    .cell{padding:26px 20px;min-height:160px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav solid">
+  <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="水木南国"></a>
+  <ul class="menu">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="about.html">水木南国 <span class="arrow">▼</span></a>
+      <div class="dropdown"><a href="about.html#about">关于我们</a><a href="about.html#team">执行团队</a><a href="about.html#events">科创活动</a></div>
+    </li>
+    <li><a href="roadshow.html" class="active">南国清华 <span class="arrow">▼</span></a>
+      <div class="dropdown"><a href="roadshow.html">公益路演</a><a href="course.html">创业学分课</a><a href="ecosystem.html">创新创业生态</a><a href="competition.html">科创杯创业大赛</a></div>
+    </li>
+    <li><a href="#bp">联系我们 <span class="arrow">→</span></a>
+      <div class="dropdown"><a href="index.html#bp">BP投递</a><a href="cxo.html">CXO匹配计划</a><a href="join.html">加入我们</a></div>
+    </li>
+  </ul>
+</header>
+
+<!-- 一、封面 -->
+<section class="crs-cover">
+  <h1 class="sr-only">未来科技与产业创新创业导引课</h1>
+  <img src="assets/course_cover.jpg" alt="未来科技与产业创新创业导引课 · 2学分｜32课时｜8周｜秋季学期">
+</section>
+
+<div class="crs">
+
+  <!-- 二、课程导语：沿用课程原文 -->
+  <section class="crs-intro">
+    <p class="intro-q">为什么有些技术能够改变世界，而有些技术却始终停留在论文之中?</p>
+    <p class="intro-q">一项科研成果，如何真正跨越从实验室到产业的鸿沟?</p>
+    <p class="intro-p">《未来科技与产业创新创业导引课》是一门带学分的研究生公共课，由清华大学深圳国际研究生院、清华SIGS双螺旋中心联合深圳市清华大学校友会金融投资分会、水木南国科创共同开展。</p>
+  </section>
+
+  <!-- 三、事实带 -->
+  <section class="crs-facts">
+    <div class="f"><div class="n">2<em>学分</em></div><div class="l">课程学分</div></div>
+    <div class="f"><div class="n">32<em>课时</em></div><div class="l">总课时</div></div>
+    <div class="f"><div class="n">8<em>周</em></div><div class="l">课程周期</div></div>
+    <div class="f"><div class="n">秋季</div><div class="l">开设学期</div></div>
+  </section>
+
+  <!-- 四、课程回顾：棋盘格（变体二 · 四列二行） -->
+  <section class="crs-rev">
+    <div class="rev-head"><h2>课程回顾</h2></div>
+    <div class="board">
+      <a class="cell deep" href="https://mp.weixin.qq.com/s/kZTR69VLQQKQbMsz5XN4HA" target="_blank" rel="noopener noreferrer"><div class="c-no">第一讲</div><div class="c-ttl">科创生态</div><div class="c-foot"><span class="c-date">2026年9月15日 · 深圳</span></div></a>
+      <a class="cell lite" href="https://mp.weixin.qq.com/s/_0VCBpFm3ddtRZi6GtgKQA" target="_blank" rel="noopener noreferrer"><div class="c-no">第二讲</div><div class="c-ttl">生物医药</div><div class="c-foot"><span class="c-date">2026年9月22日 · 深圳</span></div></a>
+      <a class="cell deep" href="https://mp.weixin.qq.com/s/hJtIeYc4WBDp5ixk_sRviA" target="_blank" rel="noopener noreferrer"><div class="c-no">第三讲</div><div class="c-ttl">材料与先进制造</div><div class="c-foot"><span class="c-date">2026年9月29日 · 深圳</span></div></a>
+      <a class="cell lite" href="https://mp.weixin.qq.com/s/YDnVmVHqAyKLLxsyUI1OSw" target="_blank" rel="noopener noreferrer"><div class="c-no">第四讲</div><div class="c-ttl">AI与具身智能</div><div class="c-foot"><span class="c-date">2026年10月13日 · 深圳</span></div></a>
+      <a class="cell lite" href="https://mp.weixin.qq.com/s/wIa4305GqrXntO78jdg2pA" target="_blank" rel="noopener noreferrer"><div class="c-no">第五讲</div><div class="c-ttl">早期创业校友面对面</div><div class="c-foot"><span class="c-date">2026年10月20日 · 深圳</span></div></a>
+      <a class="cell deep" href="https://mp.weixin.qq.com/s/pzfZ1Hw4O9Nxzo-_aNSq4g" target="_blank" rel="noopener noreferrer"><div class="c-no">第六讲</div><div class="c-ttl">成长期创业校友面对面（上）</div><div class="c-foot"><span class="c-date">2026年10月27日 · 深圳</span></div></a>
+      <a class="cell lite" href="https://mp.weixin.qq.com/s/6vY7Wi2o6OJW8zIXcASvHA" target="_blank" rel="noopener noreferrer"><div class="c-no">第七讲</div><div class="c-ttl">成长期创业校友面对面（下）</div><div class="c-foot"><span class="c-date">2026年11月3日 · 深圳</span></div></a>
+      <div class="cell deep"><div class="c-no">第八讲</div><div class="c-ttl">结课实践</div><div class="c-foot"><span class="c-note">本讲不设单独的课程回顾推文</span></div></div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="blk fc-contact" id="bp">
+      <h5>联系我们</h5>
+      <p><span>商业计划书</span><a href="mailto:BP@tsinghuafund.com">BP@tsinghuafund.com</a></p>
+      <p><span>资本关系</span><a href="mailto:IR@tsinghuafund.com">IR@tsinghuafund.com</a></p>
+      <p><span>媒体合作</span><a href="mailto:PR@tsinghuafund.com">PR@tsinghuafund.com</a></p>
+      <p><span>应聘</span><a href="mailto:HR@tsinghuafund.com">HR@tsinghuafund.com</a></p>
+    </div>
+    <div class="blk fc-addr">
+      <h5>地址</h5>
+      <p>深圳 · 深圳清华大学研究院新大楼</p>
+      <p>上海 · 黄浦区无限极大厦</p>
+      <p>北京 · 朝阳区建外SOHO</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-links">
+      <div class="col"><h5>首页</h5><a href="index.html">首页</a></div>
+      <div class="col"><h5>水木南国</h5><a href="about.html#about">关于我们</a><a href="about.html#team">执行团队</a><a href="about.html#events">科创活动</a></div>
+      <div class="col"><h5>南国清华</h5><a href="roadshow.html">公益路演</a><a href="course.html">创业学分课</a><a href="ecosystem.html">创新创业生态</a></div>
+      <div class="col"><h5>联系我们</h5><a href="index.html#bp">BP投递</a><a href="cxo.html">CXO匹配计划</a><a href="join.html">加入我们</a></div>
+    </div>
+    <div class="footer-brand">
+      <img class="qr-small" src="assets/qrcode_follow.png" alt="公众号二维码">
+      <p class="slogan">水木向南，科创成林</p>
+      <p class="welcome">欢迎关注</p>
+    </div>
+  </div>
+  <div class="copyright"><span>© 2026 水木南国（深圳）有限公司 · 版权所有</span></div>
+</footer>
+
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="site.js"></script>
+</body>
+</html>

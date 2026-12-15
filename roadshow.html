@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script>try{if(sessionStorage.getItem('swng_ok')!=='1'){location.replace('login.html');}}catch(e){location.replace('login.html');}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公益路演 · 南国清华</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  /* 顶部：路演现场照片铺底，充分展示；平台介绍并入顶部，与下方自然衔接 */
+  .rs-head{position:relative;min-height:62vh;display:flex;flex-direction:column;justify-content:flex-end;padding:150px 64px 80px;background:var(--bg-deep);overflow:hidden;}
+  .rs-head::before{content:"";position:absolute;inset:0;background:url('assets/road3.jpg') center 42%/cover no-repeat;}
+  .rs-head::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,2,18,.40) 0%,rgba(14,2,18,.20) 28%,rgba(14,2,18,.74) 70%,var(--bg-deep) 100%);pointer-events:none;}
+  .rs-head .inner{position:relative;z-index:2;max-width:1180px;}
+  .rs-head h1{font-size:54px;letter-spacing:12px;color:#fff;font-weight:600;margin:0 0 22px;}
+  .rs-head .lead{font-size:15px;letter-spacing:3px;color:#c9b8d2;font-weight:300;margin:0;}
+  .rs-head .rs-desc{max-width:920px;margin:36px 0 0;padding-top:28px;border-top:1px solid rgba(197,138,216,.28);font-size:15px;line-height:2.3;letter-spacing:1.6px;color:#e3d7e9;font-weight:300;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+
+  /* 数据与项目分布：纵向榜单（方案 A） */
+  .wrap{max-width:1180px;margin:0 auto;padding:64px 40px 10px;}
+  .a-nums{display:flex;align-items:flex-end;gap:70px;padding:0 0 40px;border-bottom:1px solid var(--hairline-soft);}
+  .a-nums .u{display:flex;flex-direction:column;}
+  .a-nums .u b{font-size:52px;font-weight:300;color:#fff;line-height:1;letter-spacing:1px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .a-nums .u b i{font-style:normal;font-size:17px;color:var(--purple-glow);margin-left:5px;font-weight:400;}
+  .a-nums .u span{font-size:12px;letter-spacing:3px;color:var(--text-dim);margin-top:15px;}
+  .a-nums .city{margin-left:auto;text-align:right;}
+  .a-nums .city b{font-size:22px;font-weight:400;letter-spacing:2px;}
+  .a-nums .city span{margin-top:11px;}
+  .a-mix{padding:52px 0 6px;}
+  .mix-t{font-size:13px;letter-spacing:5px;color:var(--purple-glow);margin-bottom:20px;}
+  .a-row{display:grid;grid-template-columns:210px 1fr 64px;gap:24px;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.055);}
+  .a-row .nm{font-size:14px;letter-spacing:1px;color:#e3d7e9;}
+  .a-row .ln{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--purple-glow),rgba(102,8,116,.45));}
+  .a-row .pc{font-size:17px;color:#fff;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
+  .a-upd{text-align:right;font-size:11px;letter-spacing:2px;color:rgba(185,168,196,.55);margin:20px 0 0;}
+  @media(max-width:900px){
+    .wrap{padding:44px 20px 10px;}
+    /* 三个数字块并排第一排，三城联动单独第二排居中 */
+    .a-nums{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:24px 8px;}
+    .a-nums .u b{font-size:30px;}
+    .a-nums .u b i{font-size:12px;margin-left:2px;}
+    .a-nums .u span{font-size:10px;letter-spacing:1px;margin-top:10px;}
+    .a-nums .city{grid-column:1/-1;margin-left:0;text-align:center;padding-top:22px;border-top:1px solid var(--hairline-soft);}
+    .a-nums .city b{font-size:18px;letter-spacing:1px;}
+    .a-nums .city span{margin-top:8px;}
+    .a-row{grid-template-columns:140px 1fr 52px;gap:12px;}
+  }
+
+  .gallery-wrap{padding:34px 0 70px;}
+
+  /* ===== 往期路演：红杉式极简行列表 + 点击展开 ===== */
+  .episodes{max-width:1180px;margin:0 auto;padding:20px 40px 110px;}
+  .ep-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--hairline);padding-bottom:20px;margin-bottom:6px;}
+  .ep-head h2{font-size:30px;letter-spacing:6px;color:#fff;font-weight:600;}
+  .ep-head span{font-size:12px;letter-spacing:3px;color:var(--text-dim);}
+  .ep-colhead{display:grid;grid-template-columns:1fr 300px 104px 30px;gap:20px;padding:16px 12px 12px;font-size:11px;letter-spacing:3px;color:rgba(185,168,196,.55);border-bottom:1px solid var(--hairline-soft);}
+  .ep-colhead .r{text-align:right;}
+
+  .ep-item{border-bottom:1px solid var(--hairline-soft);}
+  .ep-row{display:grid;grid-template-columns:1fr 300px 104px 30px;gap:20px;align-items:center;padding:22px 12px;cursor:pointer;transition:background .25s,padding .25s;}
+  .ep-row:hover{background:rgba(197,138,216,.10);box-shadow:inset 2px 0 0 var(--purple);}
+  .ep-item.open .ep-row{background:linear-gradient(90deg,rgba(102,8,116,.22),rgba(102,8,116,.04));}
+  .ep-main{min-width:0;}
+  .ep-no{font-size:11px;letter-spacing:2px;color:var(--purple-glow);margin-bottom:7px;}
+  .ep-name{font-size:19px;letter-spacing:1px;color:#f0e6f4;line-height:1.45;}
+  .ep-sub{font-size:12px;letter-spacing:.5px;color:rgba(185,168,196,.7);margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .ep-item.open .ep-name{color:#fff;}
+  .ep-dp{text-align:right;line-height:1.85;min-width:0;}
+  .ep-dp .d{display:block;font-size:12.5px;letter-spacing:1px;color:#e3d7e9;}
+  .ep-dp .p{display:block;font-size:11.5px;letter-spacing:.3px;color:rgba(214,197,222,.94);}
+  .ep-thumb{width:104px;height:59px;object-fit:cover;border:1px solid var(--hairline-soft);background:rgba(255,255,255,.02);filter:brightness(1) saturate(1);transition:filter .3s,border-color .3s;}
+  .ep-thumb-empty{width:104px;height:59px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.10);font-size:10px;letter-spacing:1px;color:rgba(185,168,196,.5);}
+  .ep-row:hover .ep-thumb{filter:brightness(1) saturate(1);border-color:rgba(166,61,196,.5);}
+  .ep-plus{justify-self:end;width:26px;height:26px;position:relative;opacity:.55;transition:opacity .25s,transform .3s;}
+  .ep-plus::before,.ep-plus::after{content:"";position:absolute;background:var(--purple-glow);}
+  .ep-plus::before{left:3px;right:3px;top:12px;height:1.5px;}
+  .ep-plus::after{top:3px;bottom:3px;left:12px;width:1.5px;}
+  .ep-row:hover .ep-plus{opacity:1;}
+  .ep-item.open .ep-plus{transform:rotate(45deg);opacity:1;}
+
+  /* 展开面板：大主题图 + 活动背景 + 回顾链接 */
+  .ep-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,.61,.36,1);}
+  .ep-item.open .ep-panel{grid-template-rows:1fr;}
+  .ep-panel-clip{overflow:hidden;}
+  .ep-panel-in{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:44px;align-items:center;padding:14px 12px 40px;}
+  .ep-shot{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--hairline-soft);background:rgba(255,255,255,.02);}
+  .ep-shot-empty{width:100%;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(255,255,255,.10);background:linear-gradient(135deg,rgba(102,8,116,.14),rgba(14,2,18,.3));}
+  .ep-shot-empty b{font-size:26px;letter-spacing:3px;color:#fff;font-weight:600;}
+  .ep-shot-empty span{font-size:11px;letter-spacing:2px;color:rgba(185,168,196,.65);}
+  .ep-meta-ttl{font-size:21px;letter-spacing:1.5px;color:#fff;margin-bottom:20px;line-height:1.5;}
+  .ep-meta p{font-size:13px;line-height:2.1;color:var(--text-dim);letter-spacing:1px;}
+  .ep-meta p b{color:#8f7e9a;font-weight:400;display:inline-block;min-width:52px;}
+  .ep-bg b{display:block;font-size:11px;letter-spacing:4px;color:var(--purple-glow);font-weight:400;margin-bottom:14px;}
+  .ep-bg p{font-size:13.5px;line-height:2.15;color:#c9b8d2;letter-spacing:.8px;}
+  .ep-link{display:inline-block;margin-top:22px;padding:12px 26px;border:1px solid var(--purple-glow);color:#e6c8f2;font-size:13px;letter-spacing:2px;transition:all .25s;}
+  .ep-link:hover{background:var(--purple);border-color:var(--purple);color:#fff;}
+  .ep-nolink{display:inline-block;margin-top:22px;font-size:12px;letter-spacing:1px;color:rgba(185,168,196,.5);}
+
+  @media(max-width:900px){
+    .rs-head{min-height:auto;padding:110px 20px 64px;}
+    .rs-head::after{background:linear-gradient(180deg,rgba(14,2,18,.58) 0%,rgba(14,2,18,.44) 30%,rgba(14,2,18,.84) 70%,var(--bg-deep) 100%);}
+    .rs-head h1{font-size:34px;letter-spacing:6px;}
+    .rs-head .rs-desc{margin-top:24px;padding-top:20px;font-size:13.5px;line-height:2.15;letter-spacing:1px;}
+    .episodes{padding:20px 20px 80px;}
+    .ep-head span{display:none;}
+    .ep-head h2{font-size:24px;letter-spacing:4px;}
+    .ep-row,.ep-colhead{grid-template-columns:1fr 132px 26px;gap:12px;}
+    .ep-colhead .c-thumb,.ep-thumb,.ep-thumb-empty{display:none;}
+    .ep-dp .d{font-size:11px;}.ep-dp .p{font-size:10px;}
+    .ep-name{font-size:16px;}
+    .ep-panel-in{grid-template-columns:1fr;gap:24px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="水木南国"></a>
+  <ul class="menu">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="about.html">水木南国 <span class="arrow">▼</span></a>
+      <div class="dropdown"><a href="about.html#about">关于我们</a><a href="about.html#team">执行团队</a><a href="about.html#events">科创活动</a></div>
+    </li>
+    <li><a href="roadshow.html" class="active">南国清华 <span class="arrow">▼</span></a>
+      <div class="dropdown"><a href="roadshow.html">公益路演</a><a href="course.html">创业学分课</a><a href="ecosystem.html">创新创业生态</a><a href="competition.html">科创杯创业大赛</a></div>
+    </li>
+    <li><a href="#bp">联系我们 <span class="arrow">→</span></a>
+      <div class="dropdown"><a href="index.html#bp">BP投递</a><a href="cxo.html">CXO匹配计划</a><a href="join.html">加入我们</a></div>
+    </li>
+  </ul>
+</header>
+
+<section class="rs-head">
+  <div class="inner">
+    <h1>南国清华公益路演平台</h1>
+    <p class="lead">每月常态化举办，长期帮扶清华校友项目</p>
+    <p class="rs-desc">南国清华公益路演平台由深圳市清华大学校友会金融投资分会发起，水木南国科创统筹承办。平台每月常态化举办，为清华校友科创项目搭建与资本、产业、政府之间的高效对接桥梁，推动项目与科创机构及产业伙伴深度交流，共建开放、专业、可持续的清华科创生态。</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="a-nums">
+    <div class="u"><b>25<i>场</i></b><span>路演场次</span></div>
+    <div class="u"><b>200<i>+个</i></b><span>校友项目</span></div>
+    <div class="u"><b>7000<i>+</i></b><span>总观摩人次</span></div>
+    <div class="u city"><b>深圳·上海·新加坡</b><span>三城联动 · 长期同行</span></div>
+  </div>
+  <div class="a-mix">
+    <div class="mix-t">项目构成</div>
+    <div class="a-row"><span class="nm">人工智能与机器人</span><i class="ln" style="width:100%"></i><span class="pc">41%</span></div>
+    <div class="a-row"><span class="nm">半导体与先进制造</span><i class="ln" style="width:53.7%"></i><span class="pc">22%</span></div>
+    <div class="a-row"><span class="nm">生物医疗与健康</span><i class="ln" style="width:34.1%"></i><span class="pc">14%</span></div>
+    <div class="a-row"><span class="nm">新能源与材料</span><i class="ln" style="width:48.8%"></i><span class="pc">20%</span></div>
+    <div class="a-row"><span class="nm">其它</span><i class="ln" style="width:7.3%"></i><span class="pc">3%</span></div>
+  </div>
+  <p class="a-upd">数据更新时间：2026年12月</p>
+</div>
+
+<div class="gallery-wrap">
+  <div class="gallery">
+    <div class="gallery-track">
+      <img src="assets/road1.jpg" alt="现场"><img src="assets/road2.jpg" alt="现场"><img src="assets/road3.jpg" alt="现场"><img src="assets/road4.jpg" alt="现场"><img src="assets/road5.jpg" alt="现场"><img src="assets/road6.jpg" alt="现场"><img src="assets/road7.jpg" alt="现场"><img src="assets/road8.jpg" alt="现场">
+      <img src="assets/road1.jpg" alt="现场"><img src="assets/road2.jpg" alt="现场"><img src="assets/road3.jpg" alt="现场"><img src="assets/road4.jpg" alt="现场"><img src="assets/road5.jpg" alt="现场"><img src="assets/road6.jpg" alt="现场"><img src="assets/road7.jpg" alt="现场"><img src="assets/road8.jpg" alt="现场">
+    </div>
+  </div>
+</div>
+
+<section class="episodes">
+  <div class="ep-head"><h2>往期路演</h2><span>第 1 — 23 期 · 点击展开查看活动背景与回顾</span></div>
+  <div class="ep-colhead"><span>期数 / 专场</span><span class="r">时间 / 地点</span><span class="r c-thumb">主题图</span><span></span></div>
+  <div id="ep-list"></div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="blk fc-contact" id="bp">
+      <h5>联系我们</h5>
+      <p><span>商业计划书</span><a href="mailto:BP@tsinghuafund.com">BP@tsinghuafund.com</a></p>
+      <p><span>资本关系</span><a href="mailto:IR@tsinghuafund.com">IR@tsinghuafund.com</a></p>
+      <p><span>媒体合作</span><a href="mailto:PR@tsinghuafund.com">PR@tsinghuafund.com</a></p>
+      <p><span>应聘</span><a href="mailto:HR@tsinghuafund.com">HR@tsinghuafund.com</a></p>
+    </div>
+    <div class="blk fc-addr">
+      <h5>地址</h5>
+      <p>深圳 · 深圳清华大学研究院新大楼</p>
+      <p>上海 · 黄浦区无限极大厦</p>
+      <p>北京 · 朝阳区建外SOHO</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-links">
+      <div class="col"><h5>首页</h5><a href="index.html">首页</a></div>
+      <div class="col"><h5>水木南国</h5><a href="about.html#about">关于我们</a><a href="about.html#team">执行团队</a><a href="about.html#events">科创活动</a></div>
+      <div class="col"><h5>南国清华</h5><a href="roadshow.html">公益路演</a><a href="course.html">创业学分课</a><a href="ecosystem.html">创新创业生态</a></div>
+      <div class="col"><h5>联系我们</h5><a href="index.html#bp">BP投递</a><a href="cxo.html">CXO匹配计划</a><a href="join.html">加入我们</a></div>
+    </div>
+    <div class="footer-brand">
+      <img class="qr-small" src="assets/qrcode_follow.png" alt="公众号二维码">
+      <p class="slogan">水木向南，科创成林</p>
+      <p class="welcome">欢迎关注</p>
+    </div>
+  </div>
+  <div class="copyright"><span>© 2026 水木南国（深圳）有限公司 · 版权所有</span></div>
+</footer>
+
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* 往期路演数据：沿用官网现有专场名称/时间/地点，补入主题图与官方推文链接 */
+var E = [{"n": 23, "name": "生命科学专场", "dp": ["2026年12月23日", "深圳·前海深港青年梦工场北区3F&amp;4F圆梦空间"], "bg": "南国清华公益路演第二十三期 · 生命科学清华&amp;港大特别场将在深圳·前海深港青年梦工场北区3楼圆梦空间举办。本期聚焦生命科学前沿，汇聚 AI 制药、脑机接口、手术机器人、生命科学 AI Agent 等方向的8个清华与香港高校校友科创项目同台路演，诚邀各界伙伴到场观摩交流。", "url": "https://mp.weixin.qq.com/s/s4cNI46Pxy1gurz15NQC2g", "thumb": "assets/ep23.jpg", "linktext": "阅读活动预告 →"}, {"n": 22, "name": "AI + 工业自动化专场", "dp": ["2026年11月12日", "深圳·罗湖区城建云启大厦"], "bg": "2026年11月12日下午，南国清华公益路演第二十二期·AI+自动化专场在深圳市罗湖区·城建云启大厦举办。本期路演聚焦AI+自动化，涵盖工业大模型、具身智能、数字孪生、智能感知、柔性机器人及智慧康养等前沿方向，11个清华优质科创项目同台路演，到场观众300余人。深圳市人工智能产业办公室副主任苏方盛，罗湖区科技和工业信息化局局长王绍文，深圳市清华大学校友会荣誉副会长、招商局科技集团原董事长顾立基，达泰资本合伙人方元，水木南国科创合伙人张宇轩等嘉宾出席活动。深圳市人工智能产业办公室副主任苏方盛为活动致辞，活动由清华大学06级电机系本科校友徐奡主持。", "url": "https://mp.weixin.qq.com/s/2E0MbHLaJzGl3NA_b5B65w", "thumb": "assets/ep22.jpg"}, {"n": 21, "name": "AI + 智能制造 · 清华 × 哈工大特别场", "dp": ["2026年10月21日", "深圳·宝安区湾区新技术新产品展示中心5层"], "bg": "2026年10月21日下午，南国清华公益路演第二十一期· AI+智能制造：清华&amp;哈工大特别场在深圳市宝安区·湾区新技术新产品展示中心5层举办。本期路演聚焦AI+智能制造与海洋科技，涵盖具身智能数据基础设施、AI原生工业控制器、海洋具身智能与水下运维、AI+DIC力学感知、太赫兹雷达计量、自进化世界模型等前沿方向，6个清华、哈工大复合背景科创项目同台路演。深圳市清华大学校友会金融投资分会常务副会长贾保军，哈尔滨工业大学深圳校友会副会长韩松出席活动；韩松与清华大学电机系校友、南国清华公益路演工作小组副组长徐奡为活动致辞。现场汇聚众多资本方、创业者与产业伙伴，围绕路演项目与前沿话题观摩交流。", "url": "https://mp.weixin.qq.com/s/7jCBIeIIDXpF7m4a3yfH2w", "thumb": "assets/ep21.jpg"}, {"n": 20, "name": "AI + 智能制造专场", "dp": ["2026年10月15日", "深圳·宝安区湾区新技术新产品展示中心"], "bg": "2026年10月15日下午，南国清华公益路演· AI+智能制造专场在深圳市宝安区·湾区新技术新产品展示中心举办。本期路演聚焦AI+智能制造，涵盖基于AI的低空工程服务、低空经济载人eVTOL、AI焊接机器人智能体、机器人生成式AI设计引擎、新能源跨境出海、光伏电站AI智能清洁机器人、工业具身智能等前沿方向，7个清华校友科创项目同台路演，现场汇聚众多资本方、创业者与产业伙伴观摩交流。", "url": "https://mp.weixin.qq.com/s/GkIGf0MrBPJ_zSchz3MEWw", "thumb": "assets/ep20.jpg"}, {"n": 19, "name": "能源创新生态专场", "dp": ["2026年9月8日", "深圳·龙华区HBC汇隆中心"], "bg": "9月8日下午，南国清华公益路演第19期·能源创新生态专场在深圳市龙华区HBC汇隆中心举行。本次活动由深圳市清华大学校友会、龙华区科技创新局、龙华区人才工作局指导，深圳市清华大学校友会金融投资分会、深圳市清华大学校友会能源分会主办，水木南国科创统筹承办，龙华建设发展集团有限公司等单位协办。龙华区科技创新局副局长张晓文出席活动并致辞。龙华区科技创新局、区人才工作局、区发展和改革局、区投资促进服务中心、龙华产业资本投资有限公司相关负责同志到场观摩。君礼资本、招商局科技集团、泰邦资本、力合科创、远致储能、华泰紫金等数十家资本机构代表，以及产业方嘉宾、清华校友等近250人现场交流。", "url": "https://mp.weixin.qq.com/s/aAvb2sZpPdDA1YNnp5d7Bw", "thumb": "assets/ep19.jpg"}, {"n": 18, "name": "具身智能与芯片专场", "dp": ["2026年8月30日", "深圳·电子科技大学（深圳）高等研究院"], "bg": "2026年8月30日，由水木南国科创协办的\"芯基智联逐梦苍穹——低空数智时代的电子信息前沿发展研讨会暨第二十九届系友论坛\"于电子科技大学（深圳）高等研究院举办。路演环节共汇集13个清华系硬科技项目，覆盖太空AI芯片与算力基础设施、端侧AI芯片平台、GaN光电触觉模组、航空宽带互联网、具身智能理疗机器人、AI芯片设计、家庭计算中枢、无人飞行器、大功率半导体激光芯片、植入式脑机接口等前沿方向。超过600位资本机构代表、产业方嘉宾、高校学者及清华校友到场交流。", "url": "https://mp.weixin.qq.com/s/2hYeuyQTGZyvI9w6SRDADQ", "thumb": "assets/ep18.jpg"}, {"n": 17, "name": "电子信息专场", "dp": ["2026年8月6日", "深圳·大学城国际会议中心"], "bg": "融聚电子信息，共探科创未来。2026年8月6日，\"X-Day\"西丽湖路演社清华校友电子信息专场暨南国清华公益路演一周年活动在深圳圆满落幕。恰逢南国清华公益路演开展一周年之际，活动聚焦电子信息核心赛道，精选一批优质清华校友项目，整合清华校友技术、人才、项目及资本资源，打造高水平、精准化的科创对接盛会。300余位来自行业知名资本机构代表以及\"清华系\"企业代表出席了本次活动。同创伟业管理合伙人、首席投资官丁宝玉，华兴资本集团联席总裁&amp;华兴新经济基金管理合伙人杜永波，力合基金总经理冯志伟，卓源亚洲创始合伙人、董事长林海卓，力合科创总经理助理、力合创投总经理隋建锋，初辉资本合伙人牟磊，水木南国科创COO徐奡，中国农业银行深圳南山支行副行长赵会堂等嘉宾发言及点评。", "url": "https://mp.weixin.qq.com/s/qsi5JqtyLaCLVUWN3k_dmA", "thumb": "assets/ep17.jpg"}, {"n": 16, "name": "AI 精品项目专场 @上海 · 2026 WAIC", "dp": ["2026年", "上海 · 2026 WAIC"], "bg": "借 2026 世界人工智能大会在上海举办 AI 精品项目专场，把校友优质项目带到全国性产业舞台。", "url": "https://mp.weixin.qq.com/s?__biz=MzY5MjEyNzUwNw==&mid=2247484102&idx=1&sn=4a98a43165abd114afe75c1e99fa5f3f&scene=21#wechat_redirect", "thumb": "assets/ep16.jpg"}, {"n": 15, "name": "生物医药及医疗健康专场", "dp": ["2026年7月9日", "深圳·南山区深创投广场"], "bg": "2026年7月9日(周四)13:30-17:30，南国清华公益路演第15期\"生物医药及医疗健康\"专场在深圳市南山区海德三道1066号·深创投广场成功举办。活动当天到场200余人，座无虚席，现场交流氛围浓厚。本期路演涵盖创新药物、医疗器械、数字医疗、再生医学四大方向。", "url": "https://mp.weixin.qq.com/s/FD0H09yqli1eVjgIJOzatg", "thumb": "assets/ep15.jpg"}, {"n": 14, "name": "AI + 工业智造专场", "dp": ["2026年6月11日", "深圳·龙华区HBC汇隆中心"], "bg": "2026年6月11日，南国清华公益路演\"AI+工业智造\"专场在深圳市龙华区HBC汇隆中心24楼会议室举办，本场活动系清华大学工业工程系建系25周年系列活动暨深圳市清华大学校友会工业工程分会年度活动。200余位资本机构、产业方代表及清华校友到场交流。", "url": "https://mp.weixin.qq.com/s/udr6z3RnC99LmT03YPYhMg", "thumb": "assets/ep14.jpg"}, {"n": 13, "name": "AI + 能源专场", "dp": ["2026年5月30日", "深圳·清华大学深圳国际研究生院能环楼报告厅"], "bg": "2026年5月30日，南国清华公益路演平台第13期AI+能源专场活动在清华大学深圳国际研究生院能环楼报告厅举办，共邀请6个AI+能源领域项目进行路演展示，覆盖新型电力系统、储能安全运维、消费级储能、智能电网传感、电力系统仿真、智能连接方案等方向，150余位嘉宾到场交流。", "url": "https://mp.weixin.qq.com/s/reBgPAlh5EVatj0YN1ctgw", "thumb": "assets/ep13.jpg"}, {"n": 12, "name": "先进制造与新材料专场", "dp": ["2026年5月28日", "深圳·深圳会展中心"], "bg": "2026年5月28日，南国清华公益路演平台第12期先进制造与新材料专场活动在深圳会展中心举办，共邀请6个先进制造与新材料领域项目进行路演展示，覆盖半导体与光学、先进碳材料、新能源材料等方向，共有200余位观众到场交流。", "url": "https://mp.weixin.qq.com/s/gZ4uPjYxoR_tERxBmE88aw", "thumb": "assets/ep12.jpg"}, {"n": 11, "name": "清华大学深圳国际研究生院在校生专场", "dp": ["2026年5月10日", "深圳"], "bg": "南国清华公益路演平台第11期校庆特别场·SIGS专场活动，于2026年5月10日举办，共邀请6个AI领域项目进行路演展示，覆盖 AI Agent、人工智能安全、具身智能、医疗器械AI 等方向。", "url": "https://mp.weixin.qq.com/s/pvb92kZbBK6SQGICsq1wIA", "thumb": "assets/ep11.jpg"}, {"n": 10, "name": "校庆特别场 · AI 新质生产力专场", "dp": ["2026年5月9日", "深圳·清华大学深圳国际研究生院"], "bg": "南国清华公益路演平台第10期校庆特别场·AI高峰论坛活动，于2026年5月9日，在清华大学深圳国际研究生院举办，作为院庆25周年系列活动「智汇清华·模力未来」AI新质生产力高峰论坛的重要组成部分，共邀请4个AI领域项目进行路演展示，覆盖具身智能教育、算力调度、灵巧末端执行器等方向。", "url": "https://mp.weixin.qq.com/s/IHiGUqtaZJzCJvTPbR5Wuw", "thumb": "assets/ep10.jpg"}, {"n": 9, "name": "精密仪器与先进制造专场", "dp": ["2026年4月10日", "深圳"], "bg": "南国清华公益路演平台第9期精密仪器与先进制造专场活动，于2026年4月10日下午举办，共邀请8个优质硬科技项目进行路演展示，覆盖空间增强现实、精密测量、微纳光学、特种机器人、智能眼镜、工业AI、量子检测及MEMS器件等多个方向。", "url": "https://mp.weixin.qq.com/s/7adnA7as-LuihXVk0XQi7g", "thumb": "assets/ep9.jpg"}, {"n": 8, "name": "新材料专场", "dp": ["2026年3月21日", "深圳"], "bg": "南国清华公益路演平台第8期新材料专场活动，于2026年3月21日下午举办，共邀请8个优质硬科技项目进行路演展示，覆盖半导体设备、钠电池材料、柔性光伏、散热材料、功能复合材料、新型雾化技术及高端钛合金材料等多个方向。本场活动吸引近200名校友、资本方及产业方嘉宾参与，现场人气高涨、座无虚席。", "url": "https://mp.weixin.qq.com/s/ugOjHwm_TmAqgKo9Lb6aMw", "thumb": "assets/ep8.jpg"}, {"n": 7, "name": "智能硬件与精密制造专场", "dp": ["2026年1月8日", "深圳·福田区天安社区创业小站"], "bg": "南国清华公益路演平台26年首场路演—— 第7期硬科技综合场活动，于2026年1月8日下午在福田区沙头街道天安社区创业小站（泰然立城B座4层）举办，共邀请6个硬科技项目进行路演展示，覆盖个人飞行器、健康监测、眼科医疗、电子陶瓷、光芯片、质谱仪器等多个方向。", "url": "https://mp.weixin.qq.com/s/lQ7-LRNLUg_znXWuyjYgHg", "thumb": "assets/ep7.jpg"}, {"n": 6, "name": "AI + 智能制造与半导体专场", "dp": ["2025年12月", "深圳·福田企服中心"], "bg": "南国清华公益路演平台第6期AI+智能制造与半导体专场活动，于2025年12月在福田企服中心举办，共邀请7个项目进行路演展示，覆盖手术机器人、ESG赋能平台、雾化技术、氢能催化剂、3D创意社区、反无人机训练系统、智能网卡与DPU芯片等方向，超120位嘉宾到场交流。", "url": "https://mp.weixin.qq.com/s/p0GFAq9QTNujA4no5P13cw", "thumb": "assets/ep6.jpg"}, {"n": 5, "name": "第五期专场", "dp": ["2025年11月", "深圳·宝安企服中心"], "bg": "南国清华公益路演平台第5期AI基础设施与数据智能专场活动，于2025年11月在宝安企服中心举办，共邀请6个项目进行路演展示，覆盖地下AI感知机器人、超大规模算力、超融合多模态数据库、AI高光谱巡检无人机、AI视频创作、AI再就业平台等方向，近100位嘉宾到场交流。", "url": "https://mp.weixin.qq.com/s/1O7wvPXXn7LnbChCFsOsBA", "thumb": "assets/ep5.jpg"}, {"n": 4, "name": "具身智能与 AI 应用专场 @新加坡", "dp": ["2025年10月", "新加坡·新加坡管理大学"], "bg": "南国清华公益路演平台第4期具身智能与AI应用海外专场活动，于2025年10月在新加坡管理大学举办，共邀请11个项目进行路演展示，覆盖具身机器人、AI+助听器、AI+3D设计、AI心理健康、AI智能硬件、AI教育、新能源电池回收、AI营销、建筑机器人等多个方向，超180位嘉宾到场交流。", "url": "https://mp.weixin.qq.com/s/hh5c9EAgIVuTxMwPxbyZ-g", "thumb": "assets/ep4.jpg"}, {"n": 3, "name": "具身智能与新能源材料专场", "dp": ["2025年10月", "深圳·宝安科创中心"], "bg": "南国清华公益路演平台第3期具身智能与新能源材料专场活动，于2025年10月在宝安科创中心举办，共邀请6个项目进行路演展示，覆盖具身智能机器人、新材料、AI招聘、宠物消费、自主进化AI、能源电力等多个方向，超120位嘉宾到场交流。", "url": "https://mp.weixin.qq.com/s/KuEmQeBzxsLhYUT6nU6Rfw", "thumb": "assets/ep3.jpg"}, {"n": 2, "name": "AI + 医疗健康与先进制造专场", "dp": ["2025年9月11日", "深圳·深圳清华大学研究院"], "bg": "2025年9月11日下午，南国清华公益路演平台第2期AI+医疗健康与先进制造专场活动在深圳清华大学研究院举办，共邀请9个项目进行路演展示，覆盖 AI医疗、具身智能、智能制造、AI睡眠健康、AI茶科技、激光雷达等多个方向，150余位校友、资本方及生态伙伴到场交流。", "url": "https://mp.weixin.qq.com/s/ENcO0mQGXS3ve3q1TsRQ-w", "thumb": "assets/ep2.jpg"}, {"n": 1, "name": "具身智能与医疗专场（首场）", "dp": ["2025年8月7日", "深圳·大学城国际会议中心"], "bg": "2025年8月7日，南国清华公益路演平台第1期硬科技综合场（首Show）在深圳大学城国际会议中心举办。本期路演汇聚6家优质项目代表现场路演，涵盖机器人、AI大模型、具身智能、智能声学、激光医疗等前沿方向，百家头部资本与产业巨头齐聚一堂，超300位观众到场观摩交流。本期活动由深圳市清华大学校友会指导，深圳市清华大学校友会金融投资分会主办，联合“X-Day”西丽湖路演社共同打造，是南国清华公益路演平台系列的首发站。", "url": "https://mp.weixin.qq.com/s/MdWOcYJ5XAnKvnz49MVY4g", "thumb": "assets/ep1.jpg"}];
+
+(function(){
+  var box=document.getElementById('ep-list');
+  E.forEach(function(e){
+    var no='第 '+(e.n<10?'0'+e.n:e.n)+' 期';
+    var thumb=e.thumb
+      ? '<img class="ep-thumb" src="'+e.thumb+'" alt="第'+e.n+'期主题图" loading="lazy">'
+      : '<div class="ep-thumb-empty">主题图待补</div>';
+    var shot=e.thumb
+      ? '<img class="ep-shot" src="'+e.thumb+'" alt="第'+e.n+'期主题图" loading="lazy">'
+      : '<div class="ep-shot-empty"><b>第 '+e.n+' 期</b><span>主题图整理中</span></div>';
+    var link = e.url
+      ? '<a class="ep-link" href="'+e.url+'" target="_blank" rel="noopener noreferrer">'+(e.linktext||'阅读该期活动回顾 →')+'</a>'
+      : '<span class="ep-nolink">该期回顾链接待补</span>';
+
+    var dp='<div class="ep-dp"><span class="d">'+e.dp[0]+'</span><span class="p">'+e.dp[1]+'</span></div>';
+    var item=document.createElement('div');
+    item.className='ep-item';
+    item.innerHTML=
+      '<div class="ep-row" role="button" tabindex="0" aria-expanded="false">'+
+        '<div class="ep-main"><div class="ep-no">'+no+'</div><div class="ep-name">'+e.name+'</div></div>'+
+        dp+
+        thumb+
+        '<div class="ep-plus"></div>'+
+      '</div>'+
+      '<div class="ep-panel"><div class="ep-panel-clip"><div class="ep-panel-in">'+
+        shot+
+        '<div class="ep-meta"><div class="ep-meta-ttl">'+no+'　'+e.name+'</div>'+
+          '<div class="ep-bg"><b>活动背景</b><p>'+e.bg+'</p></div>'+link+'</div>'+
+      '</div></div></div>';
+
+    var row=item.querySelector('.ep-row');
+    function toggle(){
+      var willOpen=!item.classList.contains('open');
+      box.querySelectorAll('.ep-item.open').forEach(function(o){o.classList.remove('open');o.querySelector('.ep-row').setAttribute('aria-expanded','false');});
+      if(willOpen){item.classList.add('open');row.setAttribute('aria-expanded','true');}
+    }
+    row.addEventListener('click',toggle);
+    row.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle();}});
+    box.appendChild(item);
+  });
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>

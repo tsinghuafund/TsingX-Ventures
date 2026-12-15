@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>水木南国</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  /* 访问验证页：全屏深底 + 居中卡片 */
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;
+    background:radial-gradient(120% 80% at 50% 0%,rgba(102,8,116,.28) 0%,rgba(14,2,18,0) 60%),var(--bg-deep);}
+  .gate-box{width:100%;max-width:400px;text-align:center;}
+  .gate-logo{height:52px;width:auto;margin:0 auto 42px;}
+  .gate-tip{font-size:14px;letter-spacing:1px;line-height:1.9;color:var(--text-dim);margin-bottom:34px;}
+  .gate-field{display:block;text-align:left;margin-bottom:22px;}
+  .gate-field span{display:block;font-size:12px;letter-spacing:3px;color:var(--purple-glow);margin-bottom:9px;}
+  .gate-field input{width:100%;height:46px;padding:0 14px;font-size:15px;letter-spacing:1px;color:var(--text-main);font-family:inherit;
+    background:rgba(255,255,255,.035);border:1px solid var(--hairline);border-radius:2px;outline:none;transition:border-color .25s,background .25s;}
+  .gate-field input::placeholder{color:rgba(185,168,196,.45);letter-spacing:1px;}
+  .gate-field input:focus{border-color:var(--purple-glow);background:rgba(255,255,255,.055);}
+  .gate-err{font-size:12px;letter-spacing:1px;color:#e08a9a;text-align:left;margin:-6px 0 18px;display:none;}
+  .gate-err.show{display:block;}
+  .gate-btn{width:100%;height:46px;border:none;border-radius:2px;background:var(--purple);color:#fff;font-size:15px;letter-spacing:6px;font-family:inherit;cursor:pointer;transition:background .25s,box-shadow .25s;}
+  .gate-btn:hover{background:#7c0f8d;box-shadow:0 0 18px rgba(166,61,196,.35);}
+  .gate-foot{margin-top:36px;font-size:11px;letter-spacing:2px;color:rgba(185,168,196,.55);}
+</style>
+</head>
+<body>
+
+<main class="gate-box">
+  <img class="gate-logo" src="assets/logo-white.png" alt="水木南国">
+  <p class="gate-tip">本站内容仅供受邀查阅，请填写姓名与访问密码</p>
+  <form id="gateForm" autocomplete="off" novalidate>
+    <label class="gate-field">
+      <span>姓名</span>
+      <input id="gateName" type="text" placeholder="请输入姓名" autocomplete="off">
+    </label>
+    <label class="gate-field">
+      <span>密码</span>
+      <input id="gatePass" type="password" placeholder="请输入访问密码" autocomplete="off">
+    </label>
+    <p class="gate-err" id="gateErr">姓名或密码不正确，请重新输入</p>
+    <button class="gate-btn" type="submit">进入</button>
+  </form>
+  <p class="gate-foot">未经授权，请勿对外传播本站内容</p>
+</main>
+
+<script>
+(function(){
+  // 已通过验证则直接进入首页
+  try{ if(sessionStorage.getItem('swng_ok')==='1'){ location.replace('index.html'); return; } }catch(e){}
+
+  var KEY='swng_ok';
+  function h(s){
+    var x=0xcbf29ce484222325n;
+    for(var i=0;i<s.length;i++){ x^=BigInt(s.charCodeAt(i)); x=(x*0x100000001b3n)&0xffffffffffffffffn; }
+    return x.toString(16);
+  }
+
+  var form=document.getElementById('gateForm');
+  var nameIn=document.getElementById('gateName');
+  var passIn=document.getElementById('gatePass');
+  var err=document.getElementById('gateErr');
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var n=nameIn.value.trim();
+    var p=passIn.value.trim();
+    if(h('swng:'+n+':'+p)==='84c081c2c2f06d09'){
+      try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+      location.replace('index.html');
+    }else{
+      err.classList.add('show');
+      passIn.value='';
+      passIn.focus();
+    }
+  });
+  nameIn.addEventListener('input',function(){ err.classList.remove('show'); });
+  passIn.addEventListener('input',function(){ err.classList.remove('show'); });
+})();
+</script>
+</body>
+</html>
